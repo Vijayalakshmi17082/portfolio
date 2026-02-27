@@ -1,0 +1,906 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RPA Fees Automation Reminder Bot – Vijayalakshmi R</title>
+    <meta name="description"
+        content="Detailed overview of the RPA Automatic Fees Reminder Bot built with UiPath, Excel, and Email Automation." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
+        rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg: #ffffff;
+            --bg-2: #f8fafc;
+            --surface: rgba(255, 255, 255, 0.8);
+            --surface-2: #f1f5f9;
+            --border: rgba(0, 0, 0, 0.08);
+            --accent: #0ea5e9;
+            --accent-2: #2dd4bf;
+            --accent-3: #0891b2;
+            --text: #0f172a;
+            --muted: #64748b;
+            --white: #ffffff;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        .nav-logo {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* ── NAV ── */
+        .nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--border);
+            padding: 0 28px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-logo span {
+            color: var(--accent-2);
+        }
+
+        .nav-back {
+            font-size: .82rem;
+            font-weight: 600;
+            color: var(--muted);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            transition: color .2s, border-color .2s;
+        }
+
+        .nav-back:hover {
+            color: var(--accent-2);
+            border-color: rgba(167, 139, 250, .3);
+        }
+
+        /* ── HERO BANNER ── */
+        .project-hero {
+            position: relative;
+            overflow: hidden;
+            padding: 56px 28px 48px;
+            border-bottom: 1px solid var(--border);
+            background: var(--bg-2);
+        }
+
+        .project-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background-image:
+                linear-gradient(rgba(0, 0, 0, .03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 0, 0, .03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, #000 30%, transparent 100%);
+            mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, #000 30%, transparent 100%);
+        }
+
+        .orb-hero {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(108, 99, 255, .2) 0%, transparent 70%);
+            filter: blur(80px);
+            top: -150px;
+            right: -100px;
+            pointer-events: none;
+        }
+
+        .project-hero-inner {
+            position: relative;
+            z-index: 1;
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: .78rem;
+            color: var(--muted);
+            margin-bottom: 20px;
+        }
+
+        .breadcrumb-sep {
+            color: var(--border);
+        }
+
+        .breadcrumb a:hover {
+            color: var(--accent-2);
+        }
+
+        .project-title-page {
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            font-weight: 900;
+            letter-spacing: -.03em;
+            color: var(--text);
+            line-height: 1.1;
+            margin-bottom: 16px;
+        }
+
+        .project-title-page span {
+            background: linear-gradient(135deg, var(--accent), var(--accent-2), var(--accent-3));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .tech-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 0;
+        }
+
+        .tech-chip {
+            padding: 5px 14px;
+            border-radius: 100px;
+            font-size: .78rem;
+            font-weight: 600;
+            background: rgba(108, 99, 255, .12);
+            border: 1px solid rgba(108, 99, 255, .25);
+            color: var(--accent-2);
+        }
+
+        /* ── PROJECT IMAGE ── */
+        .project-image-section {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 40px 28px 0;
+        }
+
+        .project-image-wrap {
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, .5);
+        }
+
+        /* SVG illustration */
+        .project-svg-preview {
+            width: 100%;
+            display: block;
+            background: #f8fafc;
+            min-height: 300px;
+        }
+
+        /* ── CONTENT ── */
+        .project-content {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 48px 28px 80px;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-top: 0;
+        }
+
+        .info-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px;
+            transition: border-color .2s;
+        }
+
+        .info-card:hover {
+            border-color: rgba(108, 99, 255, .25);
+        }
+
+        .info-card.full {
+            grid-column: 1 / -1;
+        }
+
+        .card-eyebrow {
+            font-size: .72rem;
+            font-weight: 700;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--accent-2);
+            margin-bottom: 12px;
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 12px;
+        }
+
+        .card-body {
+            font-size: .95rem;
+            color: var(--muted);
+            line-height: 1.8;
+        }
+
+        .factor-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .factor-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: .93rem;
+            color: var(--muted);
+            line-height: 1.65;
+        }
+
+        .factor-icon {
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            flex-shrink: 0;
+            background: rgba(251, 146, 60, .12);
+            border: 1px solid rgba(251, 146, 60, .2);
+            color: #fb923c;
+            font-size: .7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 2px;
+        }
+
+        .solution-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .solution-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: .93rem;
+            color: var(--muted);
+            line-height: 1.65;
+        }
+
+        .solution-icon {
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            flex-shrink: 0;
+            background: rgba(34, 197, 94, .1);
+            border: 1px solid rgba(34, 197, 94, .2);
+            color: #22c55e;
+            font-size: .7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 2px;
+            font-weight: 700;
+        }
+
+        /* ── GitHub Button ── */
+        .github-section {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 0 28px 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-github {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 36px;
+            border-radius: 12px;
+            background: #0f172a;
+            color: #ffffff;
+            font-size: 1rem;
+            font-weight: 800;
+            letter-spacing: -.01em;
+            transition: transform .2s, box-shadow .2s, background .2s;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-github:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 36px rgba(0, 0, 0, .5);
+            background: #f0f0ff;
+        }
+
+        .btn-github svg {
+            flex-shrink: 0;
+        }
+
+        /* ── FOOTER ── */
+        .page-footer {
+            border-top: 1px solid var(--border);
+            padding: 24px 28px;
+            text-align: center;
+            font-size: .82rem;
+            color: var(--muted);
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 640px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .info-card.full {
+                grid-column: 1;
+            }
+
+            .project-hero {
+                padding: 40px 20px 32px;
+            }
+
+            .project-content {
+                padding: 32px 20px 60px;
+            }
+
+            .project-image-section {
+                padding: 24px 20px 0;
+            }
+
+            .github-section {
+                padding: 0 20px 60px;
+            }
+        }
+
+        /* ── ENTRANCE ANIMATION ── */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp .6s ease forwards;
+        }
+
+        .fade-up:nth-child(2) {
+            animation-delay: .1s;
+        }
+
+        .fade-up:nth-child(3) {
+            animation-delay: .15s;
+        }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card-reveal {
+            opacity: 0;
+            transform: translateY(16px);
+        }
+
+        .card-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity .5s ease, transform .5s ease;
+        }
+
+        .headline-gradient {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 40%, var(--accent-3) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 2px 8px rgba(41, 241, 231, 0.15));
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <nav class="nav">
+        <div class="nav-logo">
+            <span class="headline-gradient">VR</span>
+        </div>
+        <a href="index.html#projects" class="nav-back">
+            ← Back to Portfolio
+        </a>
+    </nav>
+
+    <!-- HERO BANNER -->
+    <div class="project-hero">
+        <div class="orb-hero"></div>
+        <div class="project-hero-inner">
+            <div class="breadcrumb fade-up">
+                <a href="index.html">Portfolio</a>
+                <span class="breadcrumb-sep">›</span>
+                <a href="index.html#projects">Projects</a>
+                <span class="breadcrumb-sep">›</span>
+                <span>RPA Fees Bot</span>
+            </div>
+            <h1 class="project-title-page fade-up">
+                RPA Fees Automation<br /><span class="headline-gradient">Reminder Bot</span>
+            </h1>
+            <div class="tech-row fade-up">
+                <span class="tech-chip">UiPath</span>
+                <span class="tech-chip">Excel Automation</span>
+                <span class="tech-chip">Email Automation</span>
+                <span class="tech-chip">RPA</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- PROJECT IMAGE -->
+    <div class="project-image-section">
+        <div class="project-image-wrap">
+            <!-- UiPath Studio Workflow Designer Visual -->
+            <svg class="project-svg-preview" viewBox="0 0 860 340" xmlns="http://www.w3.org/2000/svg">
+                <!-- Background -->
+                <rect width="860" height="340" fill="#f8fafc" />
+                <!-- Grid -->
+                <g stroke="rgba(0,0,0,0.03)" stroke-width="1">
+                    <line x1="0" y1="30" x2="860" y2="30" />
+                    <line x1="0" y1="60" x2="860" y2="60" />
+                    <line x1="0" y1="90" x2="860" y2="90" />
+                    <line x1="0" y1="120" x2="860" y2="120" />
+                    <line x1="0" y1="150" x2="860" y2="150" />
+                    <line x1="0" y1="180" x2="860" y2="180" />
+                    <line x1="0" y1="210" x2="860" y2="210" />
+                    <line x1="0" y1="240" x2="860" y2="240" />
+                    <line x1="0" y1="270" x2="860" y2="270" />
+                    <line x1="0" y1="300" x2="860" y2="300" />
+                    <line x1="80" y1="0" x2="80" y2="340" />
+                    <line x1="160" y1="0" x2="160" y2="340" />
+                    <line x1="240" y1="0" x2="240" y2="340" />
+                    <line x1="320" y1="0" x2="320" y2="340" />
+                    <line x1="400" y1="0" x2="400" y2="340" />
+                    <line x1="480" y1="0" x2="480" y2="340" />
+                    <line x1="560" y1="0" x2="560" y2="340" />
+                    <line x1="640" y1="0" x2="640" y2="340" />
+                    <line x1="720" y1="0" x2="720" y2="340" />
+                    <line x1="800" y1="0" x2="800" y2="340" />
+                </g>
+                <defs>
+                    <linearGradient id="pg_aqua" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#0ea5e9" />
+                        <stop offset="100%" stop-color="#2dd4bf" />
+                    </linearGradient>
+                </defs>
+
+                <!-- Left Panel: Activities -->
+                <rect x="0" y="0" width="160" height="340" fill="#f1f5f9" />
+                <rect x="0" y="0" width="160" height="32" fill="#e2e8f0" />
+                <text x="12" y="21" fill="#0369a1" font-family="'Plus Jakarta Sans',sans-serif" font-size="10"
+                    font-weight="700" letter-spacing="1">ACTIVITIES</text>
+                <!-- Activity items -->
+                <rect x="8" y="38" width="144" height="26" rx="5" fill="rgba(14,165,233,0.12)"
+                    stroke="rgba(14,165,233,0.25)" stroke-width="1" />
+                <rect x="14" y="44" width="10" height="10" rx="2" fill="#0ea5e9" />
+                <text x="30" y="55" fill="#0f172a" font-family="'Plus Jakarta Sans',sans-serif" font-size="9"
+                    font-weight="500">Read
+                    Excel Range</text>
+                <rect x="8" y="70" width="144" height="26" rx="5" fill="rgba(0,0,0,0.02)" />
+                <rect x="14" y="76" width="10" height="10" rx="2" fill="#38bdf8" />
+                <text x="30" y="87" fill="#64748b" font-family="'Plus Jakarta Sans',sans-serif" font-size="9">For Each
+                    Row</text>
+                <rect x="8" y="102" width="144" height="26" rx="5" fill="rgba(0,0,0,0.02)" />
+                <rect x="14" y="108" width="10" height="10" rx="2" fill="#22c55e" />
+                <text x="30" y="119" fill="#64748b" font-family="'Plus Jakarta Sans',sans-serif" font-size="9">If
+                    Condition</text>
+                <rect x="8" y="134" width="144" height="26" rx="5" fill="rgba(0,0,0,0.02)" />
+                <rect x="14" y="140" width="10" height="10" rx="2" fill="#f472b6" />
+                <text x="30" y="151" fill="#64748b" font-family="'Plus Jakarta Sans',sans-serif" font-size="9">Send
+                    Email</text>
+                <rect x="8" y="166" width="144" height="26" rx="5" fill="rgba(0,0,0,0.02)" />
+                <rect x="14" y="172" width="10" height="10" rx="2" fill="#fb923c" />
+                <text x="30" y="183" fill="#64748b" font-family="'Plus Jakarta Sans',sans-serif" font-size="9">Log
+                    Message</text>
+                <rect x="8" y="198" width="144" height="26" rx="5" fill="rgba(0,0,0,0.02)" />
+                <rect x="14" y="204" width="10" height="10" rx="2" fill="#0ea5e9" />
+                <text x="30" y="215" fill="#64748b" font-family="'Plus Jakarta Sans',sans-serif" font-size="9">Write
+                    Cell</text>
+
+                <!-- Top bar -->
+                <rect x="160" y="0" width="700" height="32" fill="#e2e8f0" />
+                <text x="175" y="21" fill="#0369a1" font-family="'Outfit',sans-serif" font-size="10"
+                    font-weight="700">UiPath Studio</text>
+                <text x="310" y="21" fill="#64748b" font-family="'Plus Jakarta Sans',sans-serif"
+                    font-size="9">FeesReminderBot.xaml</text>
+                <rect x="740" y="8" width="60" height="16" rx="4" fill="#0ea5e9" />
+                <text x="753" y="20" fill="#fff" font-family="'Plus Jakarta Sans',sans-serif" font-size="9"
+                    font-weight="700">RUN</text>
+                <rect x="808" y="8" width="44" height="16" rx="4" fill="rgba(0,0,0,0.06)" />
+                <text x="816" y="20" fill="#64748b" font-family="'Plus Jakarta Sans',sans-serif"
+                    font-size="9">DEBUG</text>
+
+                <!-- Main canvas: Workflow nodes -->
+                <!-- START node -->
+                <ellipse cx="430" cy="65" rx="42" ry="18" fill="rgba(14,165,233,0.1)" stroke="#0ea5e9"
+                    stroke-width="1.5" />
+                <text x="430" y="69" text-anchor="middle" fill="#0369a1" font-family="'Outfit',sans-serif"
+                    font-size="10" font-weight="700">START</text>
+                <!-- Arrow down -->
+                <line x1="430" y1="83" x2="430" y2="105" stroke="#cbd5e1" stroke-width="1.5" marker-end="url(#arr)" />
+
+                <!-- Read Excel node -->
+                <rect x="358" y="106" width="144" height="38" rx="8" fill="#ffffff" stroke="#38bdf8"
+                    stroke-width="1.5" />
+                <rect x="358" y="106" width="5" height="38" rx="2" fill="#38bdf8" />
+                <text x="380" y="122" fill="#0f172a" font-family="'Outfit',sans-serif" font-size="9"
+                    font-weight="600">Read
+                    Excel Range</text>
+                <text x="380" y="135" fill="#64748b" font-family="'Plus Jakarta Sans',sans-serif"
+                    font-size="8">FeeRecords.xlsx</text>
+                <!-- Arrow down -->
+                <line x1="430" y1="144" x2="430" y2="162" stroke="#cbd5e1" stroke-width="1.5" marker-end="url(#arr)" />
+
+                <!-- For Each node -->
+                <rect x="345" y="163" width="170" height="38" rx="8" fill="#ffffff" stroke="#0ea5e9"
+                    stroke-width="1.5" />
+                <rect x="345" y="163" width="5" height="38" rx="2" fill="#0ea5e9" />
+                <text x="368" y="179" fill="#0f172a" font-family="'Outfit',sans-serif" font-size="9"
+                    font-weight="600">For
+                    Each Row in Data</text>
+                <text x="368" y="192" fill="#64748b" font-family="'Plus Jakarta Sans',sans-serif" font-size="8">Iterate
+                    student
+                    records</text>
+                <!-- Arrow down -->
+                <line x1="430" y1="201" x2="430" y2="219" stroke="#cbd5e1" stroke-width="1.5" marker-end="url(#arr)" />
+
+                <!-- If Condition node (diamond) -->
+                <polygon points="430,220 490,248 430,276 370,248" fill="#ffffff" stroke="#fb923c" stroke-width="1.5" />
+                <text x="430" y="245" text-anchor="middle" fill="#c2410c" font-family="'Plus Jakarta Sans',sans-serif"
+                    font-size="8" font-weight="600">Due</text>
+                <text x="430" y="257" text-anchor="middle" fill="#c2410c" font-family="'Plus Jakarta Sans',sans-serif"
+                    font-size="8" font-weight="600">Date?</text>
+
+                <!-- TRUE branch: Send Email -->
+                <line x1="490" y1="248" x2="560" y2="248" stroke="#22c55e" stroke-width="1.5" marker-end="url(#arrG)" />
+                <text x="518" y="242" fill="#15803d" font-family="'Plus Jakarta Sans',sans-serif"
+                    font-size="8">YES</text>
+                <rect x="561" y="229" width="120" height="38" rx="8" fill="#ffffff" stroke="#22c55e"
+                    stroke-width="1.5" />
+                <rect x="561" y="229" width="5" height="38" rx="2" fill="#22c55e" />
+                <text x="582" y="245" fill="#0f172a" font-family="'Outfit',sans-serif" font-size="9"
+                    font-weight="600">Send
+                    Email</text>
+                <text x="582" y="258" fill="#64748b" font-family="'Plus Jakarta Sans',sans-serif" font-size="8">SMTP
+                    Reminder</text>
+
+                <!-- FALSE branch: Skip -->
+                <line x1="370" y1="248" x2="300" y2="248" stroke="#f472b6" stroke-width="1.5" marker-end="url(#arrP)" />
+                <text x="320" y="242" fill="#be185d" font-family="'Plus Jakarta Sans',sans-serif"
+                    font-size="8">NO</text>
+                <rect x="218" y="229" width="80" height="38" rx="8" fill="#ffffff" stroke="#f472b6"
+                    stroke-width="1.5" />
+                <rect x="218" y="229" width="5" height="38" rx="2" fill="#f472b6" />
+                <text x="234" y="248" fill="#0f172a" font-family="'Outfit',sans-serif" font-size="9"
+                    font-weight="600">Skip</text>
+
+                <!-- END node -->
+                <line x1="621" y1="267" x2="621" y2="300" stroke="#cbd5e1" stroke-width="1.5" marker-end="url(#arr)" />
+                <ellipse cx="621" cy="312" rx="38" ry="15" fill="rgba(34,197,94,0.1)" stroke="#22c55e"
+                    stroke-width="1.5" />
+                <text x="621" y="316" text-anchor="middle" fill="#15803d" font-family="'Outfit',sans-serif"
+                    font-size="9" font-weight="700">DONE</text>
+
+                <!-- Right panel: Output -->
+                <rect x="700" y="32" width="160" height="308" fill="rgba(0,0,0,0.01)" stroke="rgba(0,0,0,0.04)"
+                    stroke-width="1" />
+                <rect x="700" y="32" width="160" height="22" fill="#e2e8f0" />
+                <text x="712" y="47" fill="#64748b" font-family="'Plus Jakarta Sans',sans-serif" font-size="9"
+                    font-weight="700" letter-spacing="1">OUTPUT</text>
+                <text x="712" y="68" fill="#15803d" font-family="'Plus Jakarta Sans',sans-serif" font-size="8">[INFO]
+                    Workflow
+                    started</text>
+                <text x="712" y="82" fill="#0369a1" font-family="'Plus Jakarta Sans',sans-serif" font-size="8">[INFO]
+                    Reading
+                    Excel...</text>
+                <text x="712" y="96" fill="#0f172a" font-family="'Plus Jakarta Sans',sans-serif" font-size="8">[INFO] 59
+                    rows
+                    found</text>
+                <text x="712" y="110" fill="#c2410c" font-family="'Plus Jakarta Sans',sans-serif" font-size="8">[WARN]
+                    12
+                    pending</text>
+                <text x="712" y="124" fill="#15803d" font-family="'Plus Jakarta Sans',sans-serif" font-size="8">[INFO]
+                    Sending email
+                    1</text>
+                <text x="712" y="138" fill="#15803d" font-family="'Plus Jakarta Sans',sans-serif" font-size="8">[INFO]
+                    Sending email
+                    2</text>
+                <text x="712" y="152" fill="#15803d" font-family="'Plus Jakarta Sans',sans-serif" font-size="8">[INFO]
+                    Sending email
+                    3</text>
+                <text x="712" y="166" fill="#64748b" font-family="'Plus Jakarta Sans',sans-serif"
+                    font-size="8">...</text>
+                <text x="712" y="180" fill="#15803d" font-family="'Plus Jakarta Sans',sans-serif" font-size="8">[INFO]
+                    12 emails
+                    sent</text>
+                <text x="712" y="194" fill="#0369a1" font-family="'Plus Jakarta Sans',sans-serif" font-size="8">[INFO]
+                    Workflow
+                    done</text>
+                <!-- Animated cursor -->
+                <rect x="712" y="200" width="6" height="10" rx="1" fill="#0ea5e9">
+                    <animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite" />
+                </rect>
+
+                <!-- Arrow markers -->
+                <defs>
+                    <marker id="arr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+                        <path d="M0,0 L0,6 L6,3 z" fill="#cbd5e1" />
+                    </marker>
+                    <marker id="arrG" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+                        <path d="M0,0 L0,6 L6,3 z" fill="#22c55e" />
+                    </marker>
+                    <marker id="arrP" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+                        <path d="M0,0 L0,6 L6,3 z" fill="#f472b6" />
+                    </marker>
+                </defs>
+            </svg>
+        </div>
+    </div>
+
+
+
+    <!-- CONTENT CARDS -->
+    <div class="project-content">
+        <div class="content-grid">
+
+            <!-- Problem Statement -->
+            <div class="info-card full card-reveal">
+                <div class="card-eyebrow">Problem Statement</div>
+                <div class="card-title">The Challenge</div>
+                <div class="card-body">
+                    Educational institutions were manually tracking student fee payments using Excel sheets.
+                    This caused <strong style="color: var(--text)">delays, missed reminders,</strong> and increased
+                    manual workload for administrative staff.
+                    The lack of an automated reminder system meant students were often notified late — or not at all.
+                </div>
+            </div>
+
+            <!-- Existing Factors -->
+            <div class="info-card card-reveal">
+                <div class="card-eyebrow">Existing Factors</div>
+                <div class="card-title">Manual System Issues</div>
+                <div class="factor-list">
+                    <div class="factor-item">
+                        <div class="factor-icon">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                                <line x1="12" y1="9" x2="12" y2="13" />
+                                <line x1="12" y1="17" x2="12.01" y2="17" />
+                            </svg>
+                        </div>
+                        <span>Manual checking of due dates from Excel sheets</span>
+                    </div>
+                    <div class="factor-item">
+                        <div class="factor-icon">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                                <line x1="12" y1="9" x2="12" y2="13" />
+                                <line x1="12" y1="17" x2="12.01" y2="17" />
+                            </svg>
+                        </div>
+                        <span>No automated reminder or notification system</span>
+                    </div>
+                    <div class="factor-item">
+                        <div class="factor-icon">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                                <line x1="12" y1="9" x2="12" y2="13" />
+                                <line x1="12" y1="17" x2="12.01" y2="17" />
+                            </svg>
+                        </div>
+                        <span>High risk of human error and missed records</span>
+                    </div>
+                    <div class="factor-item">
+                        <div class="factor-icon">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                                <line x1="12" y1="9" x2="12" y2="13" />
+                                <line x1="12" y1="17" x2="12.01" y2="17" />
+                            </svg>
+                        </div>
+                        <span>Time-consuming manual follow-up process</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Solution -->
+            <div class="info-card card-reveal">
+                <div class="card-eyebrow">Solution</div>
+                <div class="card-title">Automated Workflow</div>
+                <div class="solution-list">
+                    <div class="solution-item">
+                        <div class="solution-icon">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>
+                        </div>
+                        <span>UiPath bot reads student data from Excel files automatically</span>
+                    </div>
+                    <div class="solution-item">
+                        <div class="solution-icon">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>
+                        </div>
+                        <span>Checks due dates and identifies students with pending payments</span>
+                    </div>
+                    <div class="solution-item">
+                        <div class="solution-icon">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>
+                        </div>
+                        <span>Automatically sends personalized reminder emails</span>
+                    </div>
+                    <div class="solution-item">
+                        <div class="solution-icon">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>
+                        </div>
+                        <span>Reduces manual intervention and ensures timely notifications</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Technologies -->
+            <div class="info-card full card-reveal">
+                <div class="card-eyebrow">Technologies Used</div>
+                <div class="card-title">Tech Stack</div>
+                <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:4px;">
+                    <!-- UiPath -->
+                    <div
+                        style="padding:16px 22px; border-radius:12px; background:rgba(108,99,255,0.1); border:1px solid rgba(108,99,255,0.22); text-align:center; min-width:110px;">
+                        <div style="display:flex;justify-content:center;margin-bottom:8px;">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <rect width="24" height="24" rx="6" fill="rgba(108,99,255,0.2)" />
+                                <circle cx="12" cy="10" r="4" stroke="#a78bfa" stroke-width="1.5" fill="none" />
+                                <path d="M8 10 L4 17 M16 10 L20 17 M12 14 L12 20" stroke="#a78bfa" stroke-width="1.5"
+                                    stroke-linecap="round" />
+                            </svg>
+                        </div>
+                        <div style="font-size:.82rem; font-weight:700; color:var(--accent-2);">UiPath</div>
+                        <div style="font-size:.72rem; color:var(--muted); margin-top:2px;">Automation</div>
+                    </div>
+                    <!-- Excel -->
+                    <div
+                        style="padding:16px 22px; border-radius:12px; background:rgba(34,197,94,0.08); border:1px solid rgba(34,197,94,0.2); text-align:center; min-width:110px;">
+                        <div style="display:flex;justify-content:center;margin-bottom:8px;">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <rect width="24" height="24" rx="6" fill="rgba(34,197,94,0.15)" />
+                                <path d="M4 5h16v14H4z" stroke="#22c55e" stroke-width="1.2" fill="none" rx="1" />
+                                <line x1="4" y1="9" x2="20" y2="9" stroke="#22c55e" stroke-width="1" />
+                                <line x1="4" y1="13" x2="20" y2="13" stroke="#22c55e" stroke-width="1" />
+                                <line x1="10" y1="5" x2="10" y2="19" stroke="#22c55e" stroke-width="1" />
+                                <line x1="15" y1="5" x2="15" y2="19" stroke="#22c55e" stroke-width="1" />
+                            </svg>
+                        </div>
+                        <div style="font-size:.82rem; font-weight:700; color:#22c55e;">Excel</div>
+                        <div style="font-size:.72rem; color:var(--muted); margin-top:2px;">Data Source</div>
+                    </div>
+                    <!-- Email -->
+                    <div
+                        style="padding:16px 22px; border-radius:12px; background:rgba(56,189,248,0.08); border:1px solid rgba(56,189,248,0.2); text-align:center; min-width:110px;">
+                        <div style="display:flex;justify-content:center;margin-bottom:8px;">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#38bdf8"
+                                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <rect width="24" height="24" rx="6" fill="rgba(56,189,248,0.12)" stroke="none" />
+                                <rect x="3" y="6" width="18" height="13" rx="2" stroke="#38bdf8" stroke-width="1.2"
+                                    fill="none" />
+                                <path d="M3 8l9 6 9-6" stroke="#38bdf8" stroke-width="1.2" />
+                            </svg>
+                        </div>
+                        <div style="font-size:.82rem; font-weight:700; color:var(--accent-3);">Email</div>
+                        <div style="font-size:.72rem; color:var(--muted); margin-top:2px;">Notifications</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- GITHUB BUTTON -->
+    <div class="github-section">
+        <a href="https://github.com/Vijayalakshmi17082/Fees-Reminder-Automation-UiPath" target="_blank" rel="noopener"
+            class="btn-github" id="githubBtn">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path
+                    d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
+                </path>
+            </svg>
+            View on GitHub
+        </a>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="page-footer">
+        © 2025 Vijayalakshmi R &nbsp;·&nbsp;
+        <a href="index.html" style="color:var(--accent-2); transition:opacity .2s;">Back to Portfolio</a>
+    </div>
+
+    <script>
+        // Scroll-triggered card reveals
+        const revealEls = document.querySelectorAll('.card-reveal');
+        const obs = new IntersectionObserver((entries) => {
+            entries.forEach((e, i) => {
+                if (e.isIntersecting) {
+                    setTimeout(() => e.target.classList.add('visible'), i * 100);
+                    obs.unobserve(e.target);
+                }
+            });
+        }, { rootMargin: '0px 0px -50px 0px', threshold: 0.1 });
+        revealEls.forEach(el => obs.observe(el));
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tourism Web Application – Vijayalakshmi R</title>
+    <meta name="description"
+        content="Overview of the Tourism Web Application – a full-stack platform with booking enquiry and admin management." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
+        rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg: #ffffff;
+            --bg-2: #f8fafc;
+            --surface: rgba(255, 255, 255, 0.8);
+            --surface-2: #f1f5f9;
+            --border: rgba(0, 0, 0, 0.08);
+            --accent: #0ea5e9;
+            --accent-2: #2dd4bf;
+            --accent-3: #0891b2;
+            --text: #0f172a;
+            --muted: #64748b;
+            --white: #ffffff;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        .nav-logo {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--border);
+            padding: 0 28px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-back {
+            font-size: .82rem;
+            font-weight: 600;
+            color: var(--muted);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            transition: color .2s, border-color .2s;
+        }
+
+        .nav-back:hover {
+            color: var(--accent-2);
+            border-color: rgba(167, 139, 250, .3);
+        }
+
+        .headline-gradient {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 40%, var(--accent-3) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 2px 8px rgba(41, 241, 231, 0.15));
+        }
+
+        /* ── HERO BANNER ── */
+        .project-hero {
+            position: relative;
+            overflow: hidden;
+            padding: 56px 28px 48px;
+            border-bottom: 1px solid var(--border);
+            background: var(--bg-2);
+        }
+
+        .project-hero-inner {
+            position: relative;
+            z-index: 1;
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: .78rem;
+            color: var(--muted);
+            margin-bottom: 20px;
+        }
+
+        .breadcrumb-sep {
+            color: var(--border);
+        }
+
+        .project-title-page {
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            font-weight: 900;
+            letter-spacing: -.03em;
+            color: var(--text);
+            line-height: 1.1;
+            margin-bottom: 16px;
+        }
+
+        .tech-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tech-chip {
+            padding: 5px 14px;
+            border-radius: 100px;
+            font-size: .78rem;
+            font-weight: 600;
+            background: rgba(14, 165, 233, .12);
+            border: 1px solid rgba(14, 165, 233, .25);
+            color: var(--accent-2);
+        }
+
+        /* ── CONTENT ── */
+        .project-content {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 48px 28px 80px;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .info-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px;
+        }
+
+        .info-card.full {
+            grid-column: 1 / -1;
+        }
+
+        .card-eyebrow {
+            font-size: .72rem;
+            font-weight: 700;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--accent-2);
+            margin-bottom: 12px;
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 12px;
+        }
+
+        .card-body {
+            font-size: .95rem;
+            color: var(--muted);
+            line-height: 1.8;
+        }
+
+        .factor-list,
+        .solution-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .factor-item,
+        .solution-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: .93rem;
+            color: var(--muted);
+        }
+
+        .factor-icon,
+        .solution-icon {
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 2px;
+        }
+
+        .factor-icon {
+            background: rgba(244, 114, 182, .12);
+            border: 1px solid rgba(244, 114, 182, .2);
+            color: #f472b6;
+        }
+
+        .solution-icon {
+            background: rgba(34, 197, 94, .1);
+            border: 1px solid rgba(34, 197, 94, .2);
+            color: #22c55e;
+        }
+
+        /* ── BUTTONS ── */
+        .github-section {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 0 28px 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn-github {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 36px;
+            border-radius: 12px;
+            background: #0f172a;
+            color: #ffffff;
+            font-size: 1rem;
+            font-weight: 800;
+            transition: transform .2s, box-shadow .2s;
+        }
+
+        .btn-github:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 36px rgba(0, 0, 0, .5);
+        }
+
+        .page-footer {
+            border-top: 1px solid var(--border);
+            padding: 24px 28px;
+            text-align: center;
+            font-size: .82rem;
+            color: var(--muted);
+        }
+
+        .fade-up {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp .6s ease forwards;
+        }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card-reveal {
+            opacity: 0;
+            transform: translateY(16px);
+        }
+
+        .card-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity .5s ease, transform .5s ease;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="nav">
+        <div class="nav-logo">
+            <span class="headline-gradient">VR</span>
+        </div>
+        <a href="index.html#projects" class="nav-back">← Back to Portfolio</a>
+    </nav>
+
+    <div class="project-hero">
+        <div class="project-hero-inner">
+            <div class="breadcrumb fade-up">
+                <a href="index.html">Portfolio</a>
+                <span class="breadcrumb-sep">›</span>
+                <a href="index.html#projects">Projects</a>
+                <span class="breadcrumb-sep">›</span>
+                <span>Tourism App</span>
+            </div>
+            <h1 class="project-title-page fade-up">
+                Tourism Web<br /><span class="headline-gradient">Application</span>
+            </h1>
+            <div class="tech-row fade-up">
+                <span class="tech-chip">HTML/CSS</span>
+                <span class="tech-chip">JavaScript</span>
+                <span class="tech-chip">MySQL</span>
+                <span class="tech-chip">CRUD</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="project-content">
+        <div class="content-grid">
+            <div class="info-card full card-reveal">
+                <div class="card-eyebrow">Problem Statement</div>
+                <div class="card-title">Digitalizing Tourism Management</div>
+                <div class="card-body">
+                    Many tourism services still rely on manual enquiry handling and static information. This project
+                    streamlines the process by providing a <strong>centralized platform</strong> for users to explore
+                    destinations and for admins to manage bookings and enquiries efficiently.
+                </div>
+            </div>
+
+            <div class="info-card card-reveal">
+                <div class="card-eyebrow">Key Challenges</div>
+                <div class="card-title">Bottlenecks Identified</div>
+                <div class="factor-list">
+                    <div class="factor-item">
+                        <div class="factor-icon">✕</div>
+                        <span>Manual enquiry tracking across different channels</span>
+                    </div>
+                    <div class="factor-item">
+                        <div class="factor-icon">✕</div>
+                        <span>Lack of real-time data persistence for bookings</span>
+                    </div>
+                    <div class="factor-item">
+                        <div class="factor-icon">✕</div>
+                        <span>Difficulty in maintaining cross-device UI consistency</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-card card-reveal">
+                <div class="card-eyebrow">The Solution</div>
+                <div class="card-title">Integrated Management Portal</div>
+                <div class="solution-list">
+                    <div class="solution-item">
+                        <div class="solution-icon">✓</div>
+                        <span>Responsive Destination Explorer with contact forms</span>
+                    </div>
+                    <div class="solution-item">
+                        <div class="solution-icon">✓</div>
+                        <span>MySQL Database integration for secure data handling</span>
+                    </div>
+                    <div class="solution-item">
+                        <div class="solution-icon">✓</div>
+                        <span>Admin Dashboard for booking management (CRUD)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-card full card-reveal">
+                <div class="card-eyebrow">Technical Implementation</div>
+                <div class="card-title">Full Stack Design</div>
+                <div class="card-body">
+                    The frontend is built with <strong>HTML5, CSS3, and Vanilla JavaScript</strong> for a fast,
+                    responsive experience. MySQL handles the backend data persistence, allowing for seamless Create,
+                    Read, Update, and Delete operations. The architecture focuses on performance and simple user flows.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="github-section">
+        <a href="https://github.com/Vijayalakshmi17082/Tourism-Web-application" target="_blank" class="btn-github">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                    d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.041-1.416-4.041-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+            </svg>
+            View Code
+        </a>
+        <a href="https://vijayalakshmi17082.github.io/Tourism-Web-application/" target="_blank" class="btn-github"
+            style="background: linear-gradient(135deg, var(--accent), var(--accent-2));">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" />
+            </svg>
+            View Live Project
+        </a>
+    </div>
+
+    <footer class="page-footer">
+        © 2025 Vijayalakshmi R · All rights reserved.
+    </footer>
+
+    <script>
+        const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+        document.querySelectorAll('.card-reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+
+</html>
